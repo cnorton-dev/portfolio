@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog Import Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Catalog operations</p>
+      <h1>Import workbench</h1>
+      <p>Preview a supplier CSV and review its effect on the catalog before applying changes.</p>
+    </header>
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">Supplier CSV</h2>
+      <label for="file">Choose a CSV file</label>
+      <input id="file" type="file" accept=".csv,text/csv">
+      <label for="csv">CSV content</label>
+      <textarea id="csv" rows="7" spellcheck="false" aria-describedby="csv-hint"></textarea>
+      <p id="csv-hint">Required columns are sku, name, price, and stock. Up to 1,000 rows and 256 KiB.</p>
+      <div class="actions">
+        <button id="preview" type="button">Preview changes</button>
+        <button id="sample" type="button" class="secondary">Load sample</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <section id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">Review changes</h2>
+      <p id="summary"></p>
+      <ul id="issues" hidden></ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">SKU</th><th scope="col">Action</th><th scope="col">Name</th><th scope="col">Price</th><th scope="col">Stock</th></tr></thead>
+          <tbody id="changes"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="apply" type="button">Apply import</button>
+        <p id="apply-status" role="status"></p>
+      </div>
+    </section>
+    <section aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Current catalog</h2>
+      <p id="catalog-status" role="status">Loading catalog…</p>
+      <div class="table-wrap">
+        <table id="catalog-table" hidden>
+          <thead><tr><th scope="col">SKU</th><th scope="col">Name</th><th scope="col">Price</th><th scope="col">Stock</th></tr></thead>
+          <tbody id="catalog"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

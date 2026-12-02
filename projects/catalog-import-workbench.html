@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A TypeScript and Node.js case study on validating, previewing and applying supplier catalog imports.">
+  <title>Catalog Import Workbench | Christopher Norton</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="mark" href="../index.html">CN<span> /</span> engineering</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#approach">Approach</a>
+    <a href="https://github.com/cnorton-dev">GitHub</a>
+  </nav>
+</header>
+<main>
+  <section class="case-header">
+    <div class="crumb"><a href="../index.html#projects">← All projects</a> / TypeScript · Node.js · SQLite</div>
+    <h1>Catalog Import Workbench</h1>
+    <p class="case-lede">Review a supplier CSV, see exactly what will change, and apply the approved import in a single transaction.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/cnorton-dev/portfolio/tree/master/examples/catalog-import-workbench">Source and setup ↗</a>
+    </div>
+  </section>
+  <section class="case-content">
+    <div class="case-main">
+      <article class="panel">
+        <span class="section-tag">The problem</span>
+        <h2>Supplier spreadsheets change live inventory</h2>
+        <p>A catalog import can contain duplicate SKUs, invalid prices, or changes that were valid when someone reviewed the file but are stale by the time they click apply. The workbench gives the operator a row-level diff and blocks writes until they can review a valid preview.</p>
+      </article>
+      <article class="panel">
+        <span class="section-tag">Architecture</span>
+        <h2>Preview and apply</h2>
+        <div class="diagram" aria-label="Supplier CSV passes through validation, a saved preview, then a SQLite transaction">
+          <span class="node">Supplier CSV</span><span class="arrow" aria-hidden="true">→</span>
+          <span class="node">Validation</span><span class="arrow" aria-hidden="true">→</span>
+          <span class="node">Saved preview</span><span class="arrow" aria-hidden="true">→</span>
+          <span class="node">SQLite transaction</span>
+        </div>
+        <p>A Node.js API accepts the file and returns inserts, updates, unchanged rows, and validation issues. SQLite stores the preview and the catalog revision together. The browser workbench shows the before and after values and lets the operator apply the reviewed set.</p>
+      </article>
+      <article class="panel">
+        <span class="section-tag">Implementation</span>
+        <h2>Protecting catalog state</h2>
+        <ul>
+          <li>Store prices in integer cents and flag duplicate SKUs after normalization.</li>
+          <li>Reject an apply if the preview contains validation errors or the catalog revision has changed.</li>
+          <li>Commit the product writes and the applied marker in the same transaction so an API retry can return the original result.</li>
+        </ul>
+        <p>A catalog-wide revision keeps the rule simple. An import can require a fresh preview even when another operator changed an unrelated product.</p>
+      </article>
+      <article class="panel">
+        <span class="section-tag">Run locally</span>
+        <h2>Try the browser workbench</h2>
+        <pre class="code-sample"><code>cd examples/catalog-import-workbench
+npm ci
+npm run build
+npm start</code></pre>
+        <p>Open <code>http://127.0.0.1:3000</code> and load the sample CSV. After applying it, change a price and preview it again to see the diff. The Node.js service and SQLite database run locally.</p>
+      </article>
+    </div>
+    <aside class="panel sidecard">
+      <span class="section-tag">Technology</span>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">SQLite</span><span class="tag">HTTP API</span></div>
+      <div class="separator"></div>
+      <span class="section-tag">Verification</span>
+      <p>HTTP integration tests cover quoted CSV, invalid rows, duplicate apply requests, stale previews, request limits, and persistence across restarts.</p>
+      <div class="separator"></div>
+      <span class="section-tag">Project type</span>
+      <p>Independent backend reference project with a local operator interface.</p>
+    </aside>
+  </section>
+</main>
+<footer class="footer">
+  <div>© 2026 Christopher Norton · Reference software case study</div>
+  <div><a href="../index.html">Back to portfolio</a><a href="https://github.com/cnorton-dev">GitHub</a></div>
+</footer>
+</body>
+</html>

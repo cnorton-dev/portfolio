@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #13271e;
+  background: #f3f5ed;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 64rem; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3rem); }
+header { margin-bottom: 2rem; }
+h1, h2, p { margin: 0 0 .65rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.08; letter-spacing: -.06em; }
+h2 { font-size: 1.3rem; letter-spacing: -.02em; }
+.eyebrow { font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .14em; color: #335e49; }
+section { padding: clamp(1rem, 3vw, 1.5rem); margin: 1rem 0; border: 1px solid #c9d4ca; border-radius: .85rem; background: #fff; }
+label { display: block; font-weight: 650; margin-top: .8rem; }
+textarea { width: 100%; padding: .8rem; border: 1px solid #8d9c92; border-radius: .4rem; background: #f8faf7; color: inherit; font: .9rem/1.55 ui-monospace, monospace; resize: vertical; }
+input { max-width: 100%; margin-top: .35rem; }
+button { min-height: 2.65rem; padding: .55rem .95rem; border: 1px solid #194c38; border-radius: .45rem; background: #194c38; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+button.secondary { color: #194c38; background: white; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #8a5817; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .8rem; }
+.actions p, #status { margin: 0; }
+#status:not(:empty) { margin-top: .8rem; }
+#issues { border-left: .25rem solid #9a4b34; background: #fcf1ed; padding: .7rem .7rem .7rem 2rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .55rem .65rem; text-align: left; border-bottom: 1px solid #d9e2db; }
+th { background: #ecf2ec; }
+td:first-child { white-space: nowrap; font-family: ui-monospace, monospace; }
+#csv-hint { font-size: .875rem; }
